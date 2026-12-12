@@ -1,4 +1,21 @@
+<div align="center">
+
 # ASTRA HEALTH
+
+**Astronaut health monitoring · Personal baselines · Explainable decision support**
+
+![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-334155?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Optional-0F766E?style=flat-square)
+
+[How it works](#1-how-it-works) · [Get started](#3-starting-the-system) · [Demo walkthrough](#43-a-typical-demo) · [Architecture](#7-repository-layout)
+
+</div>
+
+---
 
 ASTRA HEALTH is a decision support system that monitors astronaut health during
 long-duration space missions. It collects physiological measurements, daily
@@ -25,21 +42,16 @@ output.
 
 ## 1. How it works
 
-```
-measurements + daily check-ins + cognitive tests
-                    |
-                    v
-   compare today with the astronaut's own previous days   (personal baseline)
-   compare today with fixed safety limits                 (thresholds)
-                    |
-                    v
-   select matching knowledge cards (76 cards from NASA reports and standards)
-                    |
-                    v
-   local language model writes a short summary and card explanations
-                    |
-                    v
-   result + recommendations -> astronaut panel, alert -> ground control
+```mermaid
+flowchart TD
+    A["Measurements, check-ins and cognitive tests"] --> B["Personal baseline and threshold checks"]
+    B --> C["Deterministic decision and knowledge cards"]
+    C --> D{"Local model available?"}
+    D -->|Yes| E["Model-written explanation"]
+    D -->|No| F["Rule-based explanation"]
+    E --> G["Astronaut result and recommendations"]
+    F --> G
+    C --> H["Ground-control alert when required"]
 ```
 
 The decision (risk level, selected cards, recommendations) is made by deterministic
@@ -279,4 +291,4 @@ docker compose run --rm -e RUN_DB_TESTS=1 api pytest tests -q   # backend tests
 | `transfer/` | Tools for moving the database content to another installation |
 | `baslat.cmd`, `durdur.cmd` | One-click start and stop (Windows) |
 
-More detail for developers is in `backend/README.md` and `frontend/README.md`.
+More detail for developers is in [backend/README.md](backend/README.md) and [frontend/README.md](frontend/README.md).
